@@ -7,7 +7,7 @@
 **Agent Field Guide is a plain language guide and installable skill to help a builder using Claude, Codex or any coding agent design, run and evaluate AI agents with 297 rules distilled from the official public guides of Anthropic, OpenAI, SpaceX with xAI, Google DeepMind and Meta, each rule tied to its source link.**
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-green.svg)](../../releases)
+[![Release: latest](https://img.shields.io/badge/release-latest-green.svg)](../../releases)
 [![Rules: 297](https://img.shields.io/badge/rules-297-informational.svg)](#coverage-stated-plainly)
 
 [Quick Start](#quick-start) · [Playbook](PLAYBOOK.md) · [Sources](#sources) · [Install](#install-the-skill) · [Changelog](CHANGELOG.md)
