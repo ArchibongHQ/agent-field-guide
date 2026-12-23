@@ -1,10 +1,24 @@
-# AI Agent Guides
+<!-- master-readme-template: skill profile | adopted: 2026-12-23 -->
 
-AI Agent Guides is a plain language guide and skill to help a builder using Claude, Codex or any coding agent design, run and evaluate AI agents from the official public guides of Anthropic, OpenAI, SpaceX with xAI, Google DeepMind and Meta, distilled into one playbook with source links and dated advice flags.
+<div align="center">
+
+# Agent Field Guide
+
+**Agent Field Guide is a plain language guide and installable skill to help a builder using Claude, Codex or any coding agent design, run and evaluate AI agents with 297 rules distilled from the official public guides of Anthropic, OpenAI, SpaceX with xAI, Google DeepMind and Meta, each rule tied to its source link.**
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-green.svg)](../../releases)
+[![Rules: 297](https://img.shields.io/badge/rules-297-informational.svg)](#coverage-stated-plainly)
+
+[Quick Start](#quick-start) · [Playbook](PLAYBOOK.md) · [Sources](#sources) · [Install](#install-the-skill) · [Changelog](CHANGELOG.md)
+
+</div>
+
+**Status:** v0.1.0, first release, 23 December 2026. Guide, skill, and scripts live in this repository and refresh monthly. Coverage is stated with counts and gaps below. It is not full coverage of every page the five labs publish, and no section claims otherwise.
+
+## What It Does
 
 The labs publish hundreds of guides on using AI and building agents. This repository reads them so you do not have to start from zero. It stores paraphrased rules and exact links, not copies of the guides. The linked page is always the authority.
-
-## Purpose, goals, and objective
 
 Purpose: capture what the labs themselves publish about using AI and building agents, check it against the source text, and turn it into judgement that agent systems can actually use, instead of folklore copied from summaries.
 
@@ -16,9 +30,33 @@ Goals:
 
 Objective, meaning how success is judged: verified counts, rules checked against source text or marked unverified, gaps stated with numbers, a skill that installs cleanly into any agent skills folder, and no stale advice presented as current. If the library does not change how briefs, approvals, evals, and enforcement are done, it is a trophy, not a tool.
 
-## Start here
+```mermaid
+flowchart LR
+    A[Official lab guides] --> B[Private full text archive]
+    B --> C[297 distilled rules with source links]
+    C --> D[Playbook]
+    C --> E[Installable skill]
+    D --> F[Briefs, approvals, evals, enforcement]
+    E --> F
+```
+
+## Quick Start
 
 Read [PLAYBOOK.md](PLAYBOOK.md) first. It holds the rules that hold across labs, where the labs differ, a dated advice watchlist, and an adoption checklist. A rule backed by several labs is close to settled practice. A rule from one lab is a strong opinion to test on your own evals.
+
+Install the skill into any agent skills folder:
+
+```bash
+python3 scripts/install_skill.py ~/.claude/skills --dry-run
+python3 scripts/install_skill.py ~/.claude/skills
+```
+
+Search the rules by keyword:
+
+```bash
+python3 scripts/search_guides.py anti-jobs
+python3 scripts/search_guides.py --source openai approval
+```
 
 Coding agents: read [AGENTS.md](AGENTS.md) for install, search, and maintenance instructions. [llms.txt](llms.txt) is a short index of every file.
 
@@ -48,6 +86,10 @@ Gaps, named:
 
 No file claims to list every page a company has published. API reference leaf pages, help centre articles, videos, community posts, and anything behind a login or enrolment are out of scope unless a file says otherwise.
 
+## Usage
+
+Use the playbook when designing or reviewing an agent system: delegation briefs, tool design, context budgets, approval gates, evaluation before unattended runs, and production rollout. Use the source files when one lab's position matters, for example Anthropic on context engineering, OpenAI on approval binding, Grok guides on bot team operations, Google on callbacks as enforcement, or Meta on open weight deployment. Use the search script to find every rule on a topic before deciding. Where labs conflict, the playbook names the conflict instead of picking a winner silently.
+
 ## Install the skill
 
 This repository is a guide for people and a skill for agents. The guide is this README, the playbook, and the source files. The skill at [skills/ai-agent-guides/SKILL.md](skills/ai-agent-guides/SKILL.md) bundles the playbook under `references/` plus the search script, so it works on its own after install and loads a small context budget instead of the full library. For lab-specific depth it links back to the source files in this repository.
@@ -68,6 +110,10 @@ python3 scripts/install_skill.py ~/.codex/skills --dry-run
 The target is the skills folder itself. The script creates `ai-agent-guides` inside it, prints every file it copies, and refuses to overwrite an existing install unless you pass `--force`. Common targets: `~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex, a project `.claude/skills` or `.agents/skills` folder, or any folder your agent reads skills from. Manual route: copy the `skills/ai-agent-guides` folder into that skills folder by hand. No account, no keys, and no network are needed after install.
 
 Audit any skill before you install it, including this one. A skill is instructions plus code references, so read the files first. That rule comes from the guides themselves.
+
+## Agent Skill + MCP
+
+The agent surface is the skill at [skills/ai-agent-guides/SKILL.md](skills/ai-agent-guides/SKILL.md). It bundles the playbook under `references/` plus the search script, so it works on its own after install and loads a small context budget instead of the full library. For lab-specific depth it links back to the source files in this repository. There is no MCP server in this repository. Nothing here runs a service, holds credentials, or sends data anywhere. The scripts read local files and, for install, copy the skill folder to a target you name.
 
 ## Scripts
 
@@ -91,6 +137,10 @@ Every distilled rule links to the official page it came from. The five source fi
 ## Keeping it current
 
 Guide libraries rot quietly. Product names change, preview features ship or die, and prompting advice for one model generation misleads on the next. The maintainer refreshes this library monthly against the same scope: official public guides only, scrape archive refreshed with gap pages retried, inventory with exact links, distilled rules with sources, dated advice flags, counts stated plainly with gaps. Each refresh rebuilds this guide, the skill, and the scripts together, then runs the validator and tests before anything is pushed. The playbook changes only where the evidence moved. [CHANGELOG.md](CHANGELOG.md) records each rebuild.
+
+## Contributing
+
+Corrections are welcome where a rule misstates its linked source, a link has moved, or dated advice needs a new flag. Open an issue naming the rule and the official page that proves the correction. Rules change only with source evidence. New companies enter scope only by maintainer decision, so the five-lab boundary stays honest. Run `python3 scripts/validate_library.py` and `python3 -m unittest discover -s tests` before opening a pull request.
 
 ## Licence
 
