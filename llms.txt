@@ -1,0 +1,18 @@
+# AI Agent Guides
+
+Plain language guide and installable skill distilled from the official public AI and agent guides of Anthropic, OpenAI, SpaceX with xAI, Google DeepMind, and Meta. Paraphrased rules with exact source links and dated advice flags. Rebuilt 23 December 2026 from 1,720 attempted pages, 1,592 archived, 297 distilled rules, gaps stated in the README.
+
+- [README.md](README.md): purpose, goals, objective, coverage table with gaps, install instructions, scripts, sources.
+- [PLAYBOOK.md](PLAYBOOK.md): merged cross-lab rules, where labs differ, dated advice watchlist, adoption checklist. Read first.
+- [AGENTS.md](AGENTS.md): instructions for coding agents to use, install, and maintain this repository.
+- [sources/anthropic.md](sources/anthropic.md): Anthropic and Claude inventory and 80 rules. Context engineering, tool design, skills, long running harnesses.
+- [sources/openai.md](sources/openai.md): OpenAI inventory and 60 rules. Guardrails, approval binding, handoffs, budgets, evals.
+- [sources/spacex-xai.md](sources/spacex-xai.md): SpaceX with xAI and Grok inventory and 70 rules. Bot team operations, anti-jobs, staged autonomy. SpaceX itself publishes no AI guide library.
+- [sources/google-deepmind.md](sources/google-deepmind.md): Google DeepMind and Gemini inventory and 48 rules. Callbacks, state, memory, grounding, credentials.
+- [sources/meta.md](sources/meta.md): Meta and Llama inventory and 39 rules, 18 marked unverified. Open weight deployment, prompt formats, safety tools.
+- [skills/ai-agent-guides/SKILL.md](skills/ai-agent-guides/SKILL.md): the installable skill. Bundles the playbook and search script.
+- [scripts/search_guides.py](scripts/search_guides.py): keyword search across the playbook and source files.
+- [scripts/validate_library.py](scripts/validate_library.py): structure, dash, name, path, source link, count, and bundle match checks.
+- [scripts/install_skill.py](scripts/install_skill.py): copy the skill into any agent skills folder, with dry run.
+- [CHANGELOG.md](CHANGELOG.md): dated rebuild entries with counts and gaps.
+- [LICENSE](LICENSE): MIT licence.
